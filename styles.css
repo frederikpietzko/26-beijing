@@ -1,0 +1,133 @@
+/* Deck look: the diagram kit and the slide-level styles. Deck-specific rules go
+   below, each with a comment explaining *why* the rule exists. */
+@import './diagram.css';
+@import './deck.css';
+
+/* Short snippets get fewer columns, so the font grows and stays readable from
+   the back row; the theme sizes code by columns, not by line count. */
+.code-large {
+  --code-window-columns: 64;
+}
+
+/* Release train: the stability ladder sits under the timeline as one centred
+   row, so "how a feature graduates" reads left to right like the releases. */
+.ladder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 3.2rem;
+  zoom: 1.3;
+}
+
+.ladder .dg-arrow {
+  min-width: 3rem;
+}
+
+/* Annotation targets: the chips under the code say where the annotation ends
+   up in bytecode; they light up as the magic move steps through the syntax. */
+.targets {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  zoom: 1.3;
+}
+
+.targets .dg-chip {
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+/* Valhalla: the preview flags under the memory picture, centred. */
+.flags {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  zoom: 1.2;
+}
+
+/* Closing Q&A slide (`class: section-intro qa-slide`): the headline keeps the
+   section-opener look, the links stack in the text column, and the QR code sits
+   centred between them and the featured Kodee. The SVG is black on white, so it
+   gets its own white plate to stay scannable in dark mode. */
+.qa-slide {
+  --cover-text-width: 40%;
+}
+
+.qa-links {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2rem;
+  zoom: 1.2;
+}
+
+.qa-slide .qa-qr-block {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.qa-slide .qa-qr {
+  width: 18rem;
+  height: auto;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dg-purple) 35%, transparent);
+}
+
+.qa-slide .qa-qr-caption {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* IDE CLI: what it works with, as one centred row under the pipeline. */
+.scope {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 2.4rem;
+  zoom: 1.3;
+}
+
+/* Hot Reload MCP: the server's tools as chips under the config, so the slide
+   shows what the agent can do without a bullet list. */
+.tools {
+  justify-content: center;
+  margin-top: 1.8rem;
+  zoom: 1.25;
+}
+
+/* Short Kotlin/Swift pairs (enums, sealed types): the default pair sizing
+   leaves both windows tiny; 40 characters per half still fits every line. */
+.pair-large .code-pair {
+  --code-window-columns: 80;
+}
+
+/* Compiler flag that turns a feature on for the whole project, revealed under
+   the code it enables. Denser than the slide's code so the build snippet stays
+   secondary and fits under a full code window. */
+.flag-block {
+  --code-window-columns: 92;
+}
+
+/* Roadmap: build speed: a label over each row of cards, so the Native items
+   and the compiler items read as two groups, with the rows close together. */
+.roadmap-group {
+  margin-top: 2.2rem;
+  margin-bottom: -1.4rem;
+  text-align: center;
+}
+
+.roadmap-group .dg-label {
+  font-size: 1.05rem;
+}

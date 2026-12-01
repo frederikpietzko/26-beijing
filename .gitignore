@@ -1,0 +1,13 @@
+node_modules
+.DS_Store
+dist
+*.local
+.vite-inspect
+.remote-assets
+components.d.ts
+.playwright-mcp
+
+# Gradle example builds
+examples/**/build
+examples/**/.gradle
+examples/**/.kotlin
